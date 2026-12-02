@@ -204,12 +204,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/riziko_0431_2612021458.loader.js";
+      var loaderUrl = buildUrl + "/riziko_0431_2612021604.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/riziko_0431_2612021458.data.unityweb",
-        frameworkUrl: buildUrl + "/riziko_0431_2612021458.framework.js.unityweb",
-        codeUrl: buildUrl + "/riziko_0431_2612021458.wasm.unityweb",
+        dataUrl: buildUrl + "/riziko_0431_2612021604.data.unityweb",
+        frameworkUrl: buildUrl + "/riziko_0431_2612021604.framework.js.unityweb",
+        codeUrl: buildUrl + "/riziko_0431_2612021604.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "Kenan Ege",
@@ -220,7 +220,9 @@
         devicePixelRatio: window.devicePixelRatio || 1,
       };
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // An iPad's Safari says it is a Mac by default: its touch points give it away.
+      var isIPadDesktop = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || isIPadDesktop) {
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
       }
@@ -255,6 +257,42 @@
             };
           }, go);
         } catch (e) { go(); }
+      }
+
+      // "diag" in the URL (…/riziko/?diag): a readout in the top left for checking a device's sharpness. The page side
+      // compares the canvas's backing pixels with its CSS size times the density (equal = sharp; smaller = stretched,
+      // blurry); the engine adds its own numbers (PageDiagnostics.cs) once a second. Tap it to hide it.
+      if (/diag/i.test(location.search + location.hash)) {
+        var diag = document.createElement("pre");
+        diag.style.cssText = "position:fixed;left:4px;top:4px;z-index:100;margin:0;padding:6px 8px;max-width:96vw;" +
+          "white-space:pre-wrap;font:11px/1.35 ui-monospace,Menlo,monospace;color:#eaffea;background:rgba(0,0,0,0.72);" +
+          "border-radius:6px;pointer-events:auto";
+        diag.onclick = function () { diag.style.display = "none"; };
+        document.body.appendChild(diag);
+        var engineLines = "engine: waiting…";
+        window.rizikoDiagEngine = function (text) { engineLines = text; };
+        var drawDiag = function () {
+          var r = canvas.getBoundingClientRect();
+          var dpr = window.devicePixelRatio || 1;
+          var vv = window.visualViewport;
+          var wantW = Math.round(r.width * dpr), wantH = Math.round(r.height * dpr);
+          diag.textContent =
+            "build " + loaderUrl.replace(/^.*\//, "").replace(".loader.js", "") + "
+" +
+            "canvas " + canvas.width + "x" + canvas.height + "  css " + r.width.toFixed(1) + "x" + r.height.toFixed(1) +
+            "  dpr " + dpr + "
+" +
+            "backing/wanted " + (canvas.width / Math.max(1, wantW)).toFixed(3) + " x " + (canvas.height / Math.max(1, wantH)).toFixed(3) +
+            (canvas.width === wantW && canvas.height === wantH ? "  (sharp)" : "  (STRETCHED)") + "
+" +
+            "viewport " + window.innerWidth + "x" + window.innerHeight + "  zoom " + (vv ? vv.scale.toFixed(3) : "?") +
+            "  screen " + screen.width + "x" + screen.height + "  touch " + (navigator.maxTouchPoints || 0) + "
+" +
+            "ua " + navigator.userAgent + "
+" + engineLines;
+        };
+        drawDiag();
+        setInterval(drawDiag, 1000);
       }
 
       var script = document.createElement("script");
