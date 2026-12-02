@@ -42,7 +42,7 @@
       "id": 3,
       "title": "Riziko",
       "capsule": "./assets/images/shipped/riziko-capsule.png",
-      "gif": "./assets/images/Portfolio/gifs/riziko.gif",
+      "gif": "./assets/images/Portfolio/gifs/riziko.gif?v=3.6.16",
       "description": "",
       "releaseDate": "TBA",
       "developer": "Kenan EGE",

@@ -52,7 +52,7 @@
     {
       "id": 8,
       "title": "Riziko",
-      "image": "./assets/images/Portfolio/gifs/riziko.gif",
+      "image": "./assets/images/Portfolio/gifs/riziko.gif?v=3.6.16",
       "link": "./projects/riziko/",
       "visible": true
     }

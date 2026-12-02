@@ -156,7 +156,7 @@
     "category": "game development",
     "description": "Digital board/card game adaptation with roguelike mechanics.",
     "highlighted": true,
-    "image": "./assets/images/Portfolio/gifs/riziko.gif",
+    "image": "./assets/images/Portfolio/gifs/riziko.gif?v=3.6.16",
     "link": "./projects/riziko/",
     "tags": [
       "Unity",
