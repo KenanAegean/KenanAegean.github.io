@@ -204,12 +204,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/riziko_0431_2612021610.loader.js";
+      var loaderUrl = buildUrl + "/riziko_0431_2612021622.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/riziko_0431_2612021610.data.unityweb",
-        frameworkUrl: buildUrl + "/riziko_0431_2612021610.framework.js.unityweb",
-        codeUrl: buildUrl + "/riziko_0431_2612021610.wasm.unityweb",
+        dataUrl: buildUrl + "/riziko_0431_2612021622.data.unityweb",
+        frameworkUrl: buildUrl + "/riziko_0431_2612021622.framework.js.unityweb",
+        codeUrl: buildUrl + "/riziko_0431_2612021622.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "Kenan Ege",
@@ -277,19 +277,14 @@
           var vv = window.visualViewport;
           var wantW = Math.round(r.width * dpr), wantH = Math.round(r.height * dpr);
           diag.textContent =
-            "build " + loaderUrl.replace(/^.*\//, "").replace(".loader.js", "") + "
-" +
+            "build " + loaderUrl.replace(/^.*\//, "").replace(".loader.js", "") + "\n" +
             "canvas " + canvas.width + "x" + canvas.height + "  css " + r.width.toFixed(1) + "x" + r.height.toFixed(1) +
-            "  dpr " + dpr + "
-" +
+            "  dpr " + dpr + "\n" +
             "backing/wanted " + (canvas.width / Math.max(1, wantW)).toFixed(3) + " x " + (canvas.height / Math.max(1, wantH)).toFixed(3) +
-            (canvas.width === wantW && canvas.height === wantH ? "  (sharp)" : "  (STRETCHED)") + "
-" +
+            (canvas.width === wantW && canvas.height === wantH ? "  (sharp)" : "  (STRETCHED)") + "\n" +
             "viewport " + window.innerWidth + "x" + window.innerHeight + "  zoom " + (vv ? vv.scale.toFixed(3) : "?") +
-            "  screen " + screen.width + "x" + screen.height + "  touch " + (navigator.maxTouchPoints || 0) + "
-" +
-            "ua " + navigator.userAgent + "
-" + engineLines;
+            "  screen " + screen.width + "x" + screen.height + "  touch " + (navigator.maxTouchPoints || 0) + "\n" +
+            "ua " + navigator.userAgent + "\n" + engineLines;
         };
         drawDiag();
         setInterval(drawDiag, 1000);
