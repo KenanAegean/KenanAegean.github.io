@@ -204,18 +204,20 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/riziko_0431_2612020138.loader.js";
+      var loaderUrl = buildUrl + "/riziko_0431_2612021458.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/riziko_0431_2612020138.data.unityweb",
-        frameworkUrl: buildUrl + "/riziko_0431_2612020138.framework.js.unityweb",
-        codeUrl: buildUrl + "/riziko_0431_2612020138.wasm.unityweb",
+        dataUrl: buildUrl + "/riziko_0431_2612021458.data.unityweb",
+        frameworkUrl: buildUrl + "/riziko_0431_2612021458.framework.js.unityweb",
+        codeUrl: buildUrl + "/riziko_0431_2612021458.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "Kenan Ege",
         productName: "Riziko",
         productVersion: "0.10.431",
         showBanner: unityShowBanner,
+        // Draw at the screen's full pixel density (an iPad's is 2): a lower one is stretched and looks blurry.
+        devicePixelRatio: window.devicePixelRatio || 1,
       };
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
