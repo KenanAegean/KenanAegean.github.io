@@ -55,6 +55,7 @@ jobs:
           rsync -av --delete \
             --exclude '.git' \
             --exclude '.github' \
+            --exclude '.githooks' \
             --exclude '${{ secrets.PROTECTED_FILE }}' \
             --exclude '${{ secrets.PROTECTED_FILE_2 }}' \
             --exclude '${{ secrets.PROTECTED_FILE_3 }}' \
