@@ -1,8 +1,8 @@
 {
   "versions": {
-    "css": "3.6.15",
-    "js": "3.6.15",
-    "data": "3.6.16"
+    "css": "3.6.17",
+    "js": "3.6.17",
+    "data": "3.6.17"
   },
   "personal": {
     "name": "Kenan EGE",
@@ -17,7 +17,7 @@
     "about": {
       "greeting": "HELLO THERE <span id='hero-accent'>!</span>",
       "backup": "Game<span id='hero-accent'>DEV</span> <br/> KENAN",
-      "description": "I'm a <strong>software engineer</strong> and <strong>game developer</strong> based in <strong>Istanbul</strong>. I have a passion for building strange worlds and the sturdy code that supports them. Whether it's a reliable <strong>backend system</strong> or a game mechanic that lets you play as a destructive cat, I love the process of creation."
+      "description": "I'm a <strong>software engineer</strong> and <strong>game developer</strong> in <strong>Istanbul</strong>, building strange worlds and the sturdy code behind them."
     }
   },
   "external": {

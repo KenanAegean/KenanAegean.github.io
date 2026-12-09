@@ -11,6 +11,7 @@ let footerConfig = null;
 let instagram = null;
 let projectDetails = {};
 let navigation = [];
+let hiddenSections = new Set();
 let recommendations = [];
 
 let currentSection = 'portfolio';
@@ -104,6 +105,14 @@ async function loadData() {
         projectDetails = projectDetailsData || {};
         recommendations = (recommendationsData || []).filter(r => r.visible !== false);
         navigation = (navigationData || []).filter(item => item.visible !== false).sort((a, b) => a.order - b.order);
+
+        // A nav entry's "visible" flag is the single toggle for its whole section:
+        // false removes the nav link, the page section, and any overview button linking to it.
+        hiddenSections = new Set((navigationData || []).filter(item => item.visible === false).map(item => item.section));
+        hiddenSections.forEach(section => {
+            const sectionEl = document.getElementById(section);
+            if (sectionEl) sectionEl.remove();
+        });
 
         // Theme colors configuration
         const defaultThemes = {
@@ -749,7 +758,7 @@ function renderPersonal() {
         if (btnContainer) {
             let btnsHtml = '';
             siteConfig.overview_buttons.forEach(btn => {
-                if (btn.visible === false) return;
+                if (btn.visible === false || hiddenSections.has((btn.href || '').replace(/^#/, ''))) return;
                 
                 if (btn.style === 'primary') {
                     // Reduced shadow from 30px to 10px

@@ -108,16 +108,18 @@ body {
 .section-backdrop::before {
     content: '';
     position: absolute;
-    top: -40px;
-    left: -60px;
-    right: 40%;
-    bottom: -40px;
-    /* Darker, subtler backdrop */
-    background: radial-gradient(ellipse at left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, transparent 80%);
+    top: -32px;
+    left: -48px;
+    right: 25%;
+    bottom: -32px;
+    /* Dark frosted panel: blurs the dot grid behind text, edges fade out */
+    background: rgba(3, 3, 8, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 35% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 85% at 35% 50%, #000 55%, transparent 100%);
     pointer-events: none;
     z-index: -1;
-    border-radius: 30px;
-    filter: blur(20px);
 }
 
 .nominee-tag {
