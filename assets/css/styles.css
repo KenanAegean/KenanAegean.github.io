@@ -108,18 +108,28 @@ body {
 .section-backdrop::before {
     content: '';
     position: absolute;
-    top: -32px;
-    left: -48px;
-    right: 25%;
-    bottom: -32px;
-    /* Dark frosted panel: blurs the dot grid behind text, edges fade out */
-    background: rgba(3, 3, 8, 0.72);
+    top: -90px;
+    left: -160px;
+    right: 5%;
+    bottom: -90px;
+    /* Dark frosted glow: blurs the dot grid behind text. Two overlapping soft
+       ellipses give an organic shape that fades to nothing at every edge. */
+    background: rgba(3, 3, 8, 0.75);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
-    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 35% 50%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse 75% 85% at 35% 50%, #000 55%, transparent 100%);
+    --glow-a: radial-gradient(closest-side at 32% 50%, #000 0%, #000 50%, rgba(0,0,0,0.55) 75%, transparent 100%);
+    --glow-b: radial-gradient(closest-side at 60% 52%, #000 0%, #000 35%, rgba(0,0,0,0.45) 70%, transparent 100%);
+    -webkit-mask-image: var(--glow-a), var(--glow-b);
+    mask-image: var(--glow-a), var(--glow-b);
     pointer-events: none;
     z-index: -1;
+}
+
+/* Keep content that follows a heading (filters, grids, buttons) above its glow */
+.section-backdrop + *,
+:has(> .section-backdrop) + * {
+    position: relative;
+    z-index: 11;
 }
 
 .nominee-tag {

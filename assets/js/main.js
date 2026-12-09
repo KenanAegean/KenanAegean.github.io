@@ -1437,24 +1437,32 @@ function setupCVLocalization() {
 }
 
 function initEventListeners() {
-    let scrollThrottle;
-    window.addEventListener('scroll', function() {
-        if (!scrollThrottle) {
-            scrollThrottle = setTimeout(function() {
-                scrollThrottle = null;
-                const sections = navigation.map(n => n.section);
-                const scrollPos = window.scrollY + window.innerHeight * 0.3;
-                
-                for (const section of sections) {
-                    const el = document.getElementById(section);
-                    if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-                        if (currentSection !== section) updateTheme(section);
-                        break;
-                    }
-                }
-            }, 50);
+    // Scroll spy: the active section is the last one whose top has passed 35% of the viewport.
+    // rAF-throttled so the final scroll position is always evaluated (no missed trailing events).
+    let scrollTicking = false;
+    const updateActiveSection = () => {
+        scrollTicking = false;
+        const sections = navigation.map(n => document.getElementById(n.section)).filter(Boolean)
+            .sort((a, b) => a.offsetTop - b.offsetTop);
+        if (!sections.length) return;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let active = sections[0];
+        if (atBottom) {
+            active = sections[sections.length - 1];
+        } else {
+            const line = window.innerHeight * 0.35;
+            for (const el of sections) {
+                if (el.getBoundingClientRect().top <= line) active = el;
+            }
         }
-    });
+        if (currentSection !== active.id) updateTheme(active.id);
+    };
+    window.addEventListener('scroll', function() {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateActiveSection);
+        }
+    }, { passive: true });
 
     // Find this block inside the initEventListeners() function
     document.getElementById('main-nav').addEventListener('click', function(e) {
